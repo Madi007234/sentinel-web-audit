@@ -15,4 +15,4 @@ def analyze(data):
     ]
     rows=[{"rule":name,"severity":severity,"status":"PASS" if ok else "REVIEW","remediation":fix} for name,severity,ok,fix in rules]
     count=sum(r["status"]=="REVIEW" for r in rows)
-    return {"summary":f"Header policy review for {data.get('origin','saved response')}. Header presence is not proof of security.","rows":rows,"metrics":{"checks":len(rows),"review":count,"passed":len(rows)-count},"actionable":count}
+    return {"summary":f"Header policy review for {data.get('origin','saved response')}. Header presence is not proof of security.","rows":rows,"metrics":{"high_priority_review":sum(row["severity"]=="high" and row["status"]=="REVIEW" for row in rows),"checks":len(rows),"review":count,"passed":len(rows)-count},"actionable":count}

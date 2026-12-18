@@ -87,3 +87,29 @@ python verified_origin.py lab
 ```
 
 The remote mode is limited to two requests and rejects private IPs and redirects.
+
+
+## Local summary / Сводка
+
+Counts high-severity review items in saved headers. The offline test reads a local fixture and does not contact any host.
+
+Показывает число важных замечаний в сохранённых заголовках. Тест читает локальный файл без сетевых запросов.
+
+Install Python 3.10 or newer and open a terminal from the repository directory.
+Установи Python 3.10 или новее и открой терминал в папке репозитория.
+
+**Windows (PowerShell):**
+
+```powershell
+py -3 app.py examples/sample.json --format html --output report.html
+py -3 -m unittest discover -s tests -p test_passive_report.py -v
+```
+
+**Linux and macOS:**
+
+```bash
+python3 app.py examples/sample.json --format html --output report.html
+python3 -m unittest discover -s tests -p test_passive_report.py -v
+```
+
+Open report.html in a browser. Открой report.html в браузере. Если Windows не узнаёт команду py, попробуй python.
