@@ -1,0 +1,7 @@
+[project]
+name = "sentinel-web-audit"
+version = "0.2.0"
+description = "Owner-authorized security-header review and offline defensive reporting."
+requires-python = ">=3.10"
+[tool.setuptools.packages.find]
+include = ["sentinel_web_audit*"]
